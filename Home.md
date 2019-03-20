@@ -2,7 +2,7 @@ Welcome to the pDSL wiki!
 
 Here you can lean how to write **WebAssembly** (**Wasm**) smart contracts for [Substrate] block chains using the [SRML contracts] runtime module.
 
-pDSL stands for Parity Domain Specific Language and is a framework to write Wasm smart contract in the Rust programming language.
+pDSL stands for **p**arity's **D**omain **S**pecific **L**anguage and is a framework to write Wasm smart contract in the Rust programming language.
 The main goals of pDSL are user friendliness, conciseness as well as efficiency.
 
 ## Abstraction Layers
