@@ -1,6 +1,3 @@
-Writing Your First Contract
-===
-
 This guide will cover the basics of smart contract development on Substrate using the Parity Domain Specific Language (PDSL).
 
 ## PDSL
