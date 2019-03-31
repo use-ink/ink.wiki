@@ -1,6 +1,3 @@
-Deploying Your First Contract 
-===
-
 This guide will show you how you can use Substrate and the contract module to deploy and interact with your first smart contract.
 
 ## Prerequisites
