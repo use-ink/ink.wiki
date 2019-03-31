@@ -240,4 +240,6 @@ When you press **Submit Transaction**, you should see a flurry of events appear 
 * `get` -> `0xfe4a4425`
 * `flip` -> `0x39db978c`
 
-To be continued...
+---
+
+**In Progress**
