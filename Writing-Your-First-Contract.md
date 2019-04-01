@@ -148,8 +148,27 @@ contract! {
 
 ### Deployment Variables
 
-You can also 
+You can also deploy a contract with some configurable parameters so that users can customize the contract they are instantiating.
+
+```rust
+contract! {
+    struct MyContract {
+        // Store a number
+        my_number: storage::Value<u32>,
+    }
+
+    impl Deploy for MyContract {
+        /// Initializes our state to `false` upon deploying our smart contract.
+        fn deploy(&mut self, init_value: u32) {
+            self.my_bool.set(u32);
+        }
+    }
+    ...
+}
+```
+
+TODO: Write about creating a contract with some deployment parameters.
 
 ---
 
-**In Progress**
+**In Progress** 
