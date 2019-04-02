@@ -142,13 +142,28 @@ wat2wasm -o target/$PROJNAME.wasm target/$PROJNAME-fixed.wat &&
 wasm-opt -Oz target/$PROJNAME.wasm -o target/$PROJNAME-opt.wasm
 ```
 
-This file will be used to compile the Flipper source code to WASM. You can see that it depends on the Wasm utilities we installed earlier. One line we should call out is:
+This file will be used to compile the Flipper source code to WASM. You can see that it depends on the Wasm utilities we installed earlier.
 
-```bash
-cat target/$PROJNAME.wat | sed "s/(import \"env\" \"memory\" (memory (;0;) 2))/(import \"env\" \"memory\" (memory (;0;) 2 16))/" > target/$PROJNAME-fixed.wat &&
-```
-
-Which does a find/replace to... (add details about this line)
+> **Note:** One line in this script we should call out is:
+>
+>```bash
+> cat target/$PROJNAME.wat | sed "s/(import \"env\" \"memory\" (memory (;0;) 2))/(import \"env\" \"memory\" (memory (;0;) 2 16))/" > target/$PROJNAME-fixed.wat &&
+> ```
+> 
+> TL;DR, this line is adding a maximum size to the Wasm memory declaration, which by default is not included.
+>
+> WebAssembly modules can use two parameters to specify how much memory it wants:
+>
+> 1. Initial Size - the size of the memory when it is first imported.
+> 2. Maximum Size - the maximum size the memory can grow to.
+>
+> It is encoded like:
+>
+> ```
+> (import "env" "memory" (memory <initial> <maximum>))
+> ```
+>
+> (Maximum can be absent in this case it is implicitly set to 4GB)
 
 To compile the smart contract, we need to make the build script executable with `chmod` and then we can run it:
 
@@ -238,5 +253,9 @@ When you press **Submit Transaction**, you should see a flurry of events appear 
 * `flip` -> `0x39db978c`
 
 ---
+
+## Reading Your Contract's Storage
+
+TODO: everything
 
 **In Progress**

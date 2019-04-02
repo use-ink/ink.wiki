@@ -52,7 +52,7 @@ Here is how you would store some simple values in storage:
 
 ```rust
 contract! {
-    struct SimpleContract {
+    struct MyContract {
         // Store a bool
         my_bool: storage::Value<bool>,
         // Store some number
@@ -71,7 +71,7 @@ The contract storage also supports two common Substrate primitives: `Address` an
 use pdsl_core::env::{Address, Balance};
 
 contract! {
-    struct SRMLContract {
+    struct MyContract {
         // Store some Address
         my_address: storage::Value<Address>,
         // Store some Balance
@@ -89,7 +89,7 @@ use pdsl_core::env::{Address, Balance};
 use pdsl_core::memory::string::String;
 
 contract! {
-    struct FancyContract {
+    struct MyContract {
         // Store a string
         my_string: storage::Value<String>,
         // Store a key/value map; Address -> Balance
@@ -107,11 +107,11 @@ Every PDSL smart contract must implement the `Deploy` trait which consists of a 
 
 ```rust
 contract! {
-    struct ContractName {
+    struct MyContract {
         ...
     }
 
-    impl Deploy for ContractName {
+    impl Deploy for MyContract {
         fn deploy(&mut self) {
             // Deployment logic that runs once upon contract creation
         }
@@ -158,7 +158,7 @@ contract! {
     }
 
     impl Deploy for MyContract {
-        /// Initializes our state to `false` upon deploying our smart contract.
+        /// Allows the user to initialize `my_number` with an input value
         fn deploy(&mut self, init_value: u32) {
             self.my_bool.set(u32);
         }
@@ -167,7 +167,212 @@ contract! {
 }
 ```
 
-TODO: Write about creating a contract with some deployment parameters.
+### Contract Caller
+
+When developing a smart contract, you always have access to the contract caller through an environment variable `env.caller()`. This can be used a number of different ways, such as defining a contract owner during contract deployment:
+
+```rust
+contract! {
+    struct MyContract {
+        // Store a number
+        owner: storage::Value<Address>,
+    }
+
+    impl Deploy for MyContract {
+        /// Allows the user to initialize `my_number` with an input value
+        fn deploy(&mut self) {
+            self.owner.set(env.caller());
+        }
+    }
+    ...
+}
+```
+
+## Contract Functions
+
+If you have made it this far, it is time to actually start writing the meat of your contract.
+
+All of your contract functions go into an implementation of your contract's `struct`:
+
+```rust
+impl MyContract {
+    // Public and Private functions can go here
+}
+```
+
+### Public and Private Functions
+
+As a stylistic choice, we recommend breaking up your implementation definitions for your private and public functions:
+
+```rust
+impl MyContract {
+    // Public functions go here
+    pub(external) fn my_public_function(&self) {
+        ...
+    } 
+}
+
+impl MyContract {
+    // Private functions go here
+    fn my_private_function(&self) {
+        ...
+    }
+}
+```
+
+Note that all public functions are prefixed with not only `pub` but `pub(external)`. Marking a function as `pub` will do normal Rust things, but will not be good enough to make the function callable using Substrate smart contract platform. TODO: Review me
+
+### Mutable and Immutable Functions
+
+You may have noticed that the function templates included `self` as the first parameter of the contract functions. It is through `self` that you gain access to all your contract functions and storage items.
+
+If you are simply reading from the contract storage, you only need to pass `&self`. But if you want to modify storage items, you will need to explicitly mark it as mutable, `&mut self`.
+
+```rust
+impl MyContract {
+    // Public functions go here
+    pub(external) fn my_getter(&self) -> u32{
+        *self.my_number
+    } 
+
+    pub(external) fn my_setter(&mut self, some_value: u32) {
+        self.my_number = some_value;
+    }
+}
+```
+
+## The Flipper Contract
+
+We now have all the tools needed to build our first smart contract. A simple flipper contract, which stores a boolean value and allows you to "flip" it.
+
+Let's build it starting from our skeleton:
+
+```rust
+#![no_std]
+
+use pdsl_core::storage;
+use pdsl_lang::contract;
+
+contract! {
+    struct Flipper {
+        // Contract Storage
+    }
+
+    impl Deploy for Flipper {
+        fn deploy(&mut self) {
+            // Deployment logic that runs once upon contract creation
+        }
+    }
+
+    impl Flipper {
+        // Public/Private Function Definitions
+    }
+}
+```
+
+Let's quickly add our boolean to storage and set an initial value:
+
+```rust
+struct Flipper {
+    /// Store a bool
+    value: storage::Value<bool>,
+}
+
+impl Deploy for Flipper {
+    /// Initializes our state to `false` upon deploying our smart contract.
+    fn deploy(&mut self) {
+        self.value.set(false);
+    }
+}
+```
+
+Then all we have left to write is a simple function that flips the value of this boolean; remember that this function will modify storage. We can also add a function to get the value that will not.
+
+```rust
+impl Flipper {
+    /// Flips the current state of our smart contract.
+    pub(external) fn flip(&mut self) {
+        if *self.value {
+            self.value.set(false)
+        } else {
+            self.value.set(true)
+        }
+    }
+
+    /// Returns the current state.
+    pub(external) fn get(&self) -> bool {
+        *self.value
+    }
+}
+```
+
+We will leave it to the reader to put these code snippets together.
+
+## Building Your Contract
+
+Up until now, we have just been working with code snippets, but not actually compiling anything.
+
+There is a more comprehensive guide on deploying your...
+
+TODO: Should we repeat this content here? Make it part of the prerequisite?
+
+## The ERC-20 Token Contract
+
+Okay, now it's time to graduate. To end this guide, we will go through the steps required to build an ERC-20 token on Substrate using the PDSL.
+
+For reference, we have designed this smart contract after the OpenZeppelin implementation of the ERC-20 standard.
+
+It will have storage items for:
+
+* Account Balances
+* Allowances
+* Total Supply
+
+It will expose functions to:
+
+### Imports
+
+Our initial imports will give a small hint as to what will come in the next sections.
+
+```rust
+#![no_std]
+
+use pdsl_core::storage;
+use pdsl_lang::contract;
+
+use pdsl_core::env::{Address, Balance};
+```
+
+### Storage and Initialization
+
+```rust
+contract! {
+    /// The storage items for a typical ERC20 token implementation.
+    struct Erc20 {
+        /// All peeps done by all users.
+        balances: storage::HashMap<Address, Balance>,
+        /// Balances that are spendable by non-owners.
+        ///
+        /// # Note
+        ///
+        /// Mapping: (from, to) -> allowed
+        allowances: storage::HashMap<(Address, Address), Balance>,
+        /// The total supply.
+        total_supply: storage::Value<Balance>,
+    }
+
+    impl Deploy for Erc20 {
+        fn deploy(&mut self, init_value: Balance) {
+            // We have to set total supply to `0` in order to initialize it.
+            // Otherwise accesses to total supply will panic.
+            self.total_supply.set(0);
+            self.mint_for(env.caller(), init_value);
+        }
+    }
+    ...
+}
+```
+
 
 ---
 
