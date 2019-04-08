@@ -68,7 +68,7 @@ If you go into the **Explorer** tab of the UI, you should also see blocks being 
 
 ## Creating the Flipper "Hello World" Contract
 
-This guide will not teach you about developing smart contracts on Substrate. For that, you can look at our [Substrate Smart Contract Development Tutorial](Coming soon!).
+This guide will not teach you about developing smart contracts on Substrate. For that, you can look at our [Substrate Smart Contract Development Tutorial](Writing-Your-First-Contract.md).
 
 Instead, we will use pDSL CLI to automatically generate a Flipper contract, which is about as simple of a smart contract we can build on the platform.
 
@@ -124,7 +124,7 @@ contract! {
 }
 ```
 
-The source code _should_ be readable as is, but if you want to dive deeper into smart contract development on Substrate, check out the [Substrate Smart Contract Development Tutorial](Coming soon!).
+The source code _should_ be readable as is, but if you want to dive deeper into smart contract development on Substrate, check out the [Substrate Smart Contract Development Tutorial](Writing-Your-First-Contract.md).
 
 ### Compiling To Wasm
 
