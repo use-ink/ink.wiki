@@ -31,7 +31,7 @@ brew install binaryen
 brew install wabt
 ```
 
-We will be using `wasm2wat`, `wat2wasm`, and `wasm-opt` from these packages later in the guide.
+We will be using `wasm2wat` (wabt), `wat2wasm` (wabt), and `wasm-opt` (binaryen) from these packages later in the guide.
 
 ### PSDL CLI
 
