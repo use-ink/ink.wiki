@@ -31,11 +31,11 @@ brew install binaryen
 brew install wabt
 ```
 
-We will be using `wasm2wat` (wabt), `wat2wasm` (wabt), and `wasm-opt` (binaryen) from these packages later in the guide.
+We will be using `wasm2wat` (wabt), `wat2wasm` (wabt), and `wasm-opt` (binaryen) later in the guide.
 
 ### PSDL CLI
 
-The final tool we will be installing is the PDSL command line utility which will make setting up Substrate smart contract projects easier.
+The final tool we will be installing is the pDSL command line utility which will make setting up Substrate smart contract projects easier.
 
 You can install the utility using Cargo with:
 
@@ -43,11 +43,12 @@ You can install the utility using Cargo with:
 cargo install --force --git https://github.com/Robbepop/pdsl cargo-pdsl
 ```
 
-You can then use `cargo-pdsl --help` to start exploring the commands made available to you.
+You can then use `cargo-pdsl --help` to start exploring the commands made available to you.  
+> **Note**: `cargo-pdsl` is under heavy development and many of its commands are not implemented, yet!
 
 ## Starting Your Node
 
-After successfully installing `substrate`, you can start a local dev chain by running:
+After successfully installing `substrate`, you can start a local development chain by running:
 
 ```bash
 substrate --dev
@@ -67,9 +68,9 @@ If you go into the **Explorer** tab of the UI, you should also see blocks being 
 
 ## Creating the Flipper "Hello World" Contract
 
-This guide will not teach you about developing smart contracts on Substrate. For that, you can look at our [Substrate Smart Contract Development Tutorial] (Coming soon!).
+This guide will not teach you about developing smart contracts on Substrate. For that, you can look at our [Substrate Smart Contract Development Tutorial](Coming soon!).
 
-Instead, we will use the PDSL CLI to automatically generate a Flipper contract, which is about as simple of a smart contract we can build on the platform.
+Instead, we will use pDSL CLI to automatically generate a Flipper contract, which is about as simple of a smart contract we can build on the platform.
 
 Make sure you are in your working directory, and then run:
 
@@ -81,7 +82,7 @@ This will create a new folder named `flipper` which we will explore briefly.
 
 ### Flipper Source Code
 
-The PDSL CLI automatically generates the source code for the Flipper contract. You can find it at `flipper/src/lib.rs`.
+The pDSL CLI automatically generates the source code for the Flipper contract. You can find it at `flipper/src/lib.rs`.
 
 ```rust
 #![no_std]
@@ -123,7 +124,7 @@ contract! {
 }
 ```
 
-The source code _should_ be readable as is, but if you want to dive deeper into smart contract development on Substrate, check out the [Substrate Smart Contract Development Tutorial] (Coming soon!).
+The source code _should_ be readable as is, but if you want to dive deeper into smart contract development on Substrate, check out the [Substrate Smart Contract Development Tutorial](Coming soon!).
 
 ### Compiling To Wasm
 
@@ -202,7 +203,7 @@ With this pattern, contract code like the ERC20 standard can be put on the block
 
 ### Putting Code on the Blockchain
 
-With your Substrate dev node running, you can go back to the [Polkadot UI](https://polkadot.js.org/apps/) where you will be able to interact with your blockchain.
+With your Substrate development node running, you can go back to the [Polkadot UI](https://polkadot.js.org/apps/) where you will be able to interact with your blockchain.
 
 Open the **Extrinsics** section in one browser tab, and the **Explorer** section in another.
 
