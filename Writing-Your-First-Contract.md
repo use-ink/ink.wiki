@@ -318,17 +318,9 @@ TODO: Should we repeat this content here? Make it part of the prerequisite?
 
 ## The ERC-20 Token Contract
 
-Okay, now it's time to graduate. To end this guide, we will go through the steps required to build an ERC-20 token on Substrate using the PDSL.
+Okay, now it's time to graduate. To end this guide, we will go through the steps required to build an ERC-20 token on Substrate using the PDSL. We will start by building a basic, transferrable token, and leave it to the reader to implement allowances and on-behalf-of transfers.
 
 For reference, we have designed this smart contract after the OpenZeppelin implementation of the ERC-20 standard.
-
-It will have storage items for:
-
-* Account Balances
-* Allowances
-* Total Supply
-
-It will expose functions to:
 
 ### Imports
 
@@ -343,22 +335,28 @@ use pdsl_lang::contract;
 use pdsl_core::env::{Address, Balance};
 ```
 
+Not much to say here, so let's move on!
+
 ### Storage and Initialization
+
+Let's start by implementing our basic storage items:
+
+1. `total_supply` - A value which tracks the total number of tokens the contract manages.
+2. `balances` - A mapping from an account to their token balance.
+
+We also need to initialize our total supply, which we will do in two steps:
+
+1. Set the `total_supply` to zero.
+2. Mint the initial supply of tokens to the contract creator.
 
 ```rust
 contract! {
     /// The storage items for a typical ERC20 token implementation.
     struct Erc20 {
-        /// All peeps done by all users.
-        balances: storage::HashMap<Address, Balance>,
-        /// Balances that are spendable by non-owners.
-        ///
-        /// # Note
-        ///
-        /// Mapping: (from, to) -> allowed
-        allowances: storage::HashMap<(Address, Address), Balance>,
-        /// The total supply.
+        /// All tokens tracked by the contract.
         total_supply: storage::Value<Balance>,
+        /// All tokens owned by an address.
+        balances: storage::HashMap<Address, Balance>,
     }
 
     impl Deploy for Erc20 {
@@ -366,6 +364,7 @@ contract! {
             // We have to set total supply to `0` in order to initialize it.
             // Otherwise accesses to total supply will panic.
             self.total_supply.set(0);
+            // Give initial token supply to the contract creator.
             self.mint_for(env.caller(), init_value);
         }
     }
@@ -373,6 +372,41 @@ contract! {
 }
 ```
 
+You can see that we have used a `mint_for()` function which we will define in the next section.
+
+### Functions
+
+Now we can start to implement the core functions of our contract. Let's start by creating simple getters to access our storage items.
+
+```rust
+impl Erc20 {
+    /// Returns the total number of tokens in existence.
+    pub(external) fn total_supply(&self) -> Balance {
+        *self.total_supply
+    }
+
+    /// Returns the balance of the given address.
+    pub(external) fn balance_of(&self, owner: Address) -> Balance {
+        *self.balances.get(&owner).unwrap_or(&0)
+    }
+}
+```
+
+There are a few things to note here. First, remember that we need to de-reference the value when we return it. Second, take note that we handle the returning of a user balance in a special manner. By using `unwrap_or()` we can handle returning the balance for users whose balances have not been set yet. Esentially, we are setting the default balance of a user to zero.
+
+Now we can add the main transfer function to our contract:
+
+```rust
+impl Erc20 {
+    ...
+    /// Transfers token from the sender to the `to` address.
+    pub(external) fn transfer(&mut self, to: Address, value: Balance) -> bool {
+        self.balances[&from] -= value;
+        self.balances[&to] += value;
+        true
+    }
+}
+```
 
 ---
 
