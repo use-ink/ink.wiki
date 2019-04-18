@@ -25,7 +25,17 @@ Smart contracts in Substrate are compiled to WebAssembly (Wasm). To manipulate t
 * [Wabt](https://github.com/WebAssembly/wabt)
 * [Parity wasm-utils](https://github.com/paritytech/wasm-utils)
 
-Depending on your operating system, the installation instruction may be different, but for OSX:
+Depending on your operating system, the installation instruction may be different:
+
+**Linux**:
+
+```
+apt install binaryen
+apt install wabt
+cargo install pwasm-utils-cli --bin wasm-prune
+```
+
+**Mac OS**:
 
 ```bash
 brew install binaryen
@@ -190,6 +200,73 @@ flipper-pruned.wasm
 
 The final, optimized `flipper-pruned.wasm` file is what we will actually deploy to our substrate chain.
 
+### Contract ABI
+
+You will also notice a JSON file which is generated during the build script:
+
+```
+flipper.json
+```
+
+This is your contract's application binary interface (ABI). Let's take a look inside:
+
+TODO: Update with flipper JSON
+
+```json
+{
+    "name": "Incrementer",
+    "deploy": {
+        "args": [
+            {
+                "name": "init_value",
+                "type": "u32"
+            }
+        ]
+    },
+    "messages": [
+        {
+            "name": "inc",
+            "selector": 257544423,
+            "mutates": true,
+            "args": [
+                {
+                    "name": "by",
+                    "type": "u32"
+                }
+            ],
+            "return_type": null
+        },
+        {
+            "name": "get",
+            "selector": 4266279973,
+            "mutates": false,
+            "args": [],
+            "return_type": "u32"
+        },
+        {
+            "name": "compare",
+            "selector": 363906316,
+            "mutates": false,
+            "args": [
+                {
+                    "name": "with",
+                    "type": "u32"
+                }
+            ],
+            "return_type": "bool"
+        }
+    ]
+}
+```
+
+You can see that this file describes the interface that can be used to interact with your contract.
+
+If there are any deployment variables needed when instantiating a new contract, those will be defined in the `deploy` section. All the public functions your contract exposes can be found in `messages` along with its function name, function parameters, return type, and whether the function is read-only.
+
+There is also a `selector` which is a hash of the function name and is used to route your contract calls to the correct function.
+
+The Polkadot UI uses this file to generate a friendly interface for deploying and interacting with your contract. :)
+
 ## Deploying Your Contract
 
 Now that we have generated a Wasm binary from our source code, we want to deploy this contract onto our Substrate blockchain.
@@ -203,47 +280,35 @@ In Substrate, the contract deployment process is split into two halves:
 1. Putting your code on the blockchain
 2. Creating an instance of your contract
 
-With this pattern, contract code like the ERC20 standard can be put on the blockchain a single time, but instantiated any number of times. Not only does this save space, but it also enables smart contract source code to be updated, for instance due to a security issue, and for all dependent instantiations to automatically get upgraded.
+With this pattern, contract code like the ERC20 standard can be put on the blockchain a single time, but instantiated any number of times. No need to continually upload the same source code over and waste space on the blockchain.
 
-> **Note:** Smart contract upgrades can be managed through an on-chain governance system (either provided by the SRML or your own creation), and is an optional feature that you can chose to include or not.
-
-### Putting Code on the Blockchain
+### Putting Your Code on the Blockchain
 
 With your Substrate development node running, you can go back to the [Polkadot UI](https://polkadot.js.org/apps/) where you will be able to interact with your blockchain.
 
-Open the **Extrinsics** section in one browser tab, and the **Explorer** section in another.
+Open the specially designed **Contracts** section of the UI.
 
-In the **Extrinsics** tab, select an account with some account balance like Alice. In _submit the following extrinsic_, select **contract > putCode(gas_limit,code)**. Set the gas limit to `500,000`, and using the file selector, upload the `flipper-opt.wasm` file in the code section.
+In the **Code** section, select a _deployment account_ with some account balance like Alice. In _compiled contract WASM_, select the `flipper-pruned.wasm` file we generated. For the _contract ABI_, select the JSON file. Finally, set the _maximum gas allowed_ to `500,000` units.
 
-When you press **Submit Transaction**, you should see that once a new block is formed, an extrinsic event is emitted with `contract.codeStored`. To look at this event, we go to the **Explorer** tab where we can find the code hash pointing to our contract source code:
-
-> contract.CodeStored 
-> Code with the specified hash has been stored.
-> Hash: `0x0716f7076ef357baac9eb3ca79c45b557e6d087f47270710c966c2bd2e3fc890`
-
-Assuming that you have generated the exact same Wasm file as being generated at the time of writing, your code hash should be the same as it is simply the hash of the Wasm code stored on chain.
+After you press **Deploy** and a new block is formed, an extrinsic event is emitted with `contract.codeStored`. This means that you have successfully stored your WASM contract on your Substrate blockchain!
 
 ### Creating an Instance of Your Contract
 
 Like Ethereum, smart contracts exist as an extension of the account system on the blockchain. Thus creating an instance of this contract will create a new `AccountId` which will store any balance managed by the smart contract and allow us to interact with the contract.
 
-Let's jump back to the **Extrinsics** tab, where we will now create an instance of this smart contract.
+You will notice on the **Contracts** tab there is a new section called **Instance** where we will now create an instance of this smart contract.
 
-Call the **contract > create(endowment, gas_limit, code_hash, data)** function with the following settings:
+TODO: Add image.
 
-* `endowment`: 1000
-* `gas_limit`: 500,000
-* `code_hash`: < code_hash >
-* `data`: 0x
+The _code for this contract_ is automatically set to the flipper contract you published, but you can imagine if you created multiple contracts, that you would be able to choose from a drop down of options.
+
+To instaniate our contract we just need to give this contract account an _endowment_ of 1000 and again set the _maximum gas allowed_ to `500,000` units.
 
 > **Note:** As mentioned earlier, contract creation involves creation of a new Account. As such, you must be sure to give the contract account at least the existential deposit defined by your blockchain. This is why we set the `endowment` to `1000`.
 
-When you press **Submit Transaction**, you should see a flurry of events appear including the creation of a new AccountId:
+When you press **Instantiate**, you should see a flurry of events appear including the creation of a new AccountId and the instantiation of the contract:
 
-> balances.NewAccount 
-> A new account was created.
-> AccountId: `5HDF3VYQ5fe69j4oLNugjRiTJRSHLJdLsewRDbFvnGu8NbEa`
-> Balance: `1000`
+TODO: Add image.
 
 
 ## Calling Your Contract
