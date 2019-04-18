@@ -23,15 +23,17 @@ Smart contracts in Substrate are compiled to WebAssembly (Wasm). To manipulate t
 
 * [Binaryen](https://github.com/WebAssembly/binaryen)
 * [Wabt](https://github.com/WebAssembly/wabt)
+* [Parity wasm-utils](https://github.com/paritytech/wasm-utils)
 
 Depending on your operating system, the installation instruction may be different, but for OSX:
 
 ```bash
 brew install binaryen
 brew install wabt
+cargo install pwasm-utils-cli --bin wasm-prune
 ```
 
-We will be using `wasm2wat` (wabt), `wat2wasm` (wabt), and `wasm-opt` (binaryen) later in the guide.
+We will be using `wasm2wat` (wabt), `wat2wasm` (wabt), `wasm-opt` (binaryen), and `wasm-prune` (wasm-utils) later in the guide.
 
 ### PSDL CLI
 
@@ -73,6 +75,8 @@ This guide will not teach you about developing smart contracts on Substrate. For
 Instead, we will use pDSL CLI to automatically generate a Flipper contract, which is about as simple of a smart contract we can build on the platform.
 
 Make sure you are in your working directory, and then run:
+
+TODO: Update the command, or update the way we initialize a contract.
 
 ```bash
 cargo-pdsl contract new flipper
@@ -136,11 +140,12 @@ The other relevant file automatically generated for you is the `flipper/build.sh
 PROJNAME=flipper
 
 CARGO_INCREMENTAL=0 &&
-cargo +nightly build --release --target=wasm32-unknown-unknown --verbose &&
+cargo +nightly build --release --features generate-api-description --target=wasm32-unknown-unknown --verbose &&
 wasm2wat -o target/$PROJNAME.wat target/wasm32-unknown-unknown/release/$PROJNAME.wasm &&
 cat target/$PROJNAME.wat | sed "s/(import \"env\" \"memory\" (memory (;0;) 2))/(import \"env\" \"memory\" (memory (;0;) 2 16))/" > target/$PROJNAME-fixed.wat &&
 wat2wasm -o target/$PROJNAME.wasm target/$PROJNAME-fixed.wat &&
 wasm-opt -Oz target/$PROJNAME.wasm -o target/$PROJNAME-opt.wasm
+wasm-prune --exports call,deploy target/$PROJNAME-opt.wasm target/$PROJNAME-pruned.wasm
 ```
 
 This file will be used to compile the Flipper source code to WASM. You can see that it depends on the Wasm utilities we installed earlier.
@@ -164,7 +169,7 @@ This file will be used to compile the Flipper source code to WASM. You can see t
 > (import "env" "memory" (memory <initial> <maximum>))
 > ```
 >
-> (Maximum can be absent in this case it is implicitly set to 4GB)
+> Maximum can be absent in this case it is implicitly set to 4GB.
 
 To compile the smart contract, we need to make the build script executable with `chmod` and then we can run it:
 
@@ -173,16 +178,17 @@ chmod +x build.sh
 ./build.sh
 ```
 
-If all goes well, you should see a `target` folder being created with 4 relevant files corresponding to the steps in the script:
+If all goes well, you should see a `target` folder being created with 5 relevant files corresponding to the steps in the script:
 
 ```
 flipper.wat
 flipper-fixed.wat
 flipper.wasm
 flipper-opt.wasm
+flipper-pruned.wasm
 ```
 
-The final, optimized `flipper-opt.wasm` file is what we will actually deploy to our substrate chain.
+The final, optimized `flipper-pruned.wasm` file is what we will actually deploy to our substrate chain.
 
 ## Deploying Your Contract
 
