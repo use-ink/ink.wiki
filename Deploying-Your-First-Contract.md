@@ -210,30 +210,18 @@ flipper.json
 
 This is your contract's application binary interface (ABI). Let's take a look inside:
 
-TODO: Update with flipper JSON
-
 ```json
 {
-    "name": "Incrementer",
+    "name": "Flipper",
     "deploy": {
-        "args": [
-            {
-                "name": "init_value",
-                "type": "u32"
-            }
-        ]
+        "args": []
     },
     "messages": [
         {
-            "name": "inc",
-            "selector": 257544423,
+            "name": "flip",
+            "selector": 970692492,
             "mutates": true,
-            "args": [
-                {
-                    "name": "by",
-                    "type": "u32"
-                }
-            ],
+            "args": [],
             "return_type": null
         },
         {
@@ -241,18 +229,6 @@ TODO: Update with flipper JSON
             "selector": 4266279973,
             "mutates": false,
             "args": [],
-            "return_type": "u32"
-        },
-        {
-            "name": "compare",
-            "selector": 363906316,
-            "mutates": false,
-            "args": [
-                {
-                    "name": "with",
-                    "type": "u32"
-                }
-            ],
             "return_type": "bool"
         }
     ]
