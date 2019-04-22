@@ -47,16 +47,16 @@ We will be using `wasm2wat` (wabt), `wat2wasm` (wabt), `wasm-opt` (binaryen), an
 
 ### PSDL CLI
 
-The final tool we will be installing is the pDSL command line utility which will make setting up Substrate smart contract projects easier.
+The final tool we will be installing is the ink! command line utility which will make setting up Substrate smart contract projects easier.
 
 You can install the utility using Cargo with:
 
 ```bash
-cargo install --force --git https://github.com/Robbepop/pdsl cargo-pdsl
+cargo install --force --git https://github.com/paritytech/ink cargo-contract
 ```
 
-You can then use `cargo-pdsl --help` to start exploring the commands made available to you.  
-> **Note**: `cargo-pdsl` is under heavy development and many of its commands are not implemented, yet!
+You can then use `cargo-contract --help` to start exploring the commands made available to you.  
+> **Note**: `cargo-contract` is under heavy development and many of its commands are not implemented, yet!
 
 ## Starting Your Node
 
@@ -86,29 +86,27 @@ If you go into the **Explorer** tab of the UI, you should also see blocks being 
 
 This guide will not teach you about developing smart contracts on Substrate. For that, you can look at our [Substrate Smart Contract Development Tutorial](Writing-Your-First-Contract).
 
-Instead, we will use pDSL CLI to automatically generate a Flipper contract, which is about as simple of a smart contract we can build on the platform.
+Instead, we will use ink! CLI to automatically generate a Flipper contract, which is about as simple of a smart contract we can build on the platform.
 
 Make sure you are in your working directory, and then run:
 
-TODO: Update the command, or update the way we initialize a contract.
-
 ```bash
-cargo-pdsl contract new flipper
+cargo-contract contract new flipper
 ```
 
-This will create a new folder named `flipper` which we will explore briefly.
+This will create a new folder named `flipper` which we will explore.
 
 ### Flipper Source Code
 
-The pDSL CLI automatically generates the source code for the Flipper contract. You can find it at `flipper/src/lib.rs`.
+The ink CLI automatically generates the source code for the Flipper contract. You can find it at `flipper/src/lib.rs`.
 
 ```rust
 #![no_std]
 
-use pdsl_core::storage;
-use pdsl_lang::contract;
-use pdsl_core::env::println;
-use pdsl_core::memory::format;
+use ink_core::storage;
+use ink_lang::contract;
+use ink_core::env::println;
+use ink_core::memory::format;
 
 contract! {
     /// This simple dummy contract has a `bool` value that can
@@ -156,7 +154,7 @@ mod tests {
 
 The flipper contract is nothing more than a single contract storage value (bool) which gets flipped from true to false through the `flip()` function. We also provided a getter function, `get()` so that you can return the value currently stored. The source code _should_ be readable as is, but if you want to dive deeper into smart contract development on Substrate, check out the [Substrate Smart Contract Development Tutorial](Writing-Your-First-Contract).
 
-We can quickly test that this code is functioning as expected using the off-chain test environment that the PDSL provides.
+We can quickly test that this code is functioning as expected using the off-chain test environment that ink! provides.
 
 In your project folder run:
 
@@ -168,7 +166,7 @@ To which you should see a successful test completion:
 
 ```bash
 Shawns-MBP:flipper shawntabrizi$ cargo test --features test-env
-   Compiling flipper v0.1.0 (/Users/shawntabrizi/Documents/GitHub/pdsl/examples/lang/flipper)
+   Compiling flipper v0.1.0 (/Users/shawntabrizi/Documents/GitHub/ink/examples/lang/flipper)
     Finished dev [unoptimized + debuginfo] target(s) in 0.66s
      Running target/debug/deps/flipper-994d43baa19498f9
 
@@ -183,7 +181,7 @@ Now that we are feeling confident things are working, we can actually compile th
 
 ### Compiling To Wasm
 
-The PDSL CLI also generates a build script called `flipper/build.sh`:
+The ink! CLI also generates a build script called `flipper/build.sh`:
 
 ```bash
 #!/bin/bash
@@ -333,21 +331,46 @@ When you press **Instantiate**, you should see a flurry of events appear includi
 
 ## Calling Your Contract
 
-```javascript
-> "flip".split('').map(l => l.charCodeAt())
+Now that your contract has been fully deployed, we can start to interact with it! Flipper only has two functions, so we will show you what it's like to play with both of them.
 
-[102, 108, 105, 112]
-```
+### `get()`
 
-...
+If you take a look back at our contract's `deploy()` function, we set the initial value of the Flipper contract to `false`. Let's check that this is the case.
 
-* `get` -> `0xfe4a4425`
-* `flip` -> `0x39db978c`
+In the **Call** section, set the _message to send_ to `get(): bool`. Send a _value_ of `1` with the _maximum gas allowed_ set to `100,000`.
 
----
+TODO: You should not need to send any _value_ when making a contract call, but there is a temporary bug in the UI requiring it, so we just put `1`.
 
-## Reading Your Contract's Storage
+![An image of the Contracts call page](./images/flipper-call-page.png)
 
-TODO: everything
+Contract calls cannot return a value to the outside world. So when you press **Call**, you will get a pretty unsatisfying `system.ExtrinsicSuccess` message. However, ink! provides a debugging tool to enable you to print messages to your node's terminal.
 
-**In Progress**
+If we take a look, we can actually see our storage value:
+
+![An image of println in the terminal for Flipper with false](./images/flipper-println-false.png)
+
+> **Note:** `println` is only allowed on `--dev` chains for debugging purposes. If you try to deploy a contract with `println` on a non-dev chain, it will not succeed.
+
+While this is not a great long term solution, it works very well for debugging contracts, and is a placeholder for more mature solutions like contract events and dedicated view RPCs which are still under development.
+
+### `flip()`
+
+So let's make the value turn `true` now!
+
+The alternative _message to send_ we can make with the UI is `flip()`. Again, we will send a _value_ of `1` and a _maximum gas allowed_ of `100,000`.
+
+If the extrinsic was successful, we should then be able to go back to the `get()` function and see our updated storage:
+
+![An image of println in the terminal for Flipper with true](./images/flipper-println-true.png)
+
+Woohoo! You deployed your first smart contract!
+
+## Next Steps
+
+Now that you have gotten a taste for deploying smart contracts on Substrate, it's time to start writing your own!
+
+You can learn to write your first smart contract in our [Substrate Smart Contract Development Tutorial](Writing-Your-First-Contract).
+
+Join the PSDL development community on [Riot](https://riot.im/) you are welcome to ask questions, get help, and talk with others about this exciting new platform.
+
+[>> Parity ink! Chat <<](https://matrix.to/#/!tYUCYdSvSYPMjWNDDD:matrix.parity.io?via=matrix.parity.io)
