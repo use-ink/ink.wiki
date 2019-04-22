@@ -103,6 +103,8 @@ The pDSL CLI automatically generates the source code for the Flipper contract. Y
 
 use pdsl_core::storage;
 use pdsl_lang::contract;
+use pdsl_core::env::println;
+use pdsl_core::memory::format;
 
 contract! {
     /// This simple dummy contract has a `bool` value that can
@@ -123,17 +125,27 @@ contract! {
     impl Flipper {
         /// Flips the current state of our smart contract.
         pub(external) fn flip(&mut self) {
-            if *self.value {
-                self.value.set(false)
-            } else {
-                self.value.set(true)
-            }
+            *self.value = !*self.value;
         }
 
         /// Returns the current state.
         pub(external) fn get(&self) -> bool {
+            println(&format!("Flipper Value: {:?}", *self.value));
             *self.value
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::Flipper;
+
+    #[test]
+    fn it_works() {
+        let mut flipper = Flipper::deploy_mock();
+        assert_eq!(flipper.get(), false);
+        flipper.flip();
+        assert_eq!(flipper.get(), true);
     }
 }
 ```
