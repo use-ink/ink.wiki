@@ -66,6 +66,8 @@ After successfully installing `substrate`, you can start a local development cha
 substrate --dev
 ```
 
+![An image of the terminal starting a Substrate node](./images/start-substrate-node.png)
+
 > **Note:** If you have run this command in the past, you probably want to purge your chain so that you run through this tutorial with a clean slate. You can do this easily with `substrate purge-chain --dev`.
 
 You should start to see blocks being produced by your node in your terminal.
@@ -150,11 +152,36 @@ mod tests {
 }
 ```
 
-The source code _should_ be readable as is, but if you want to dive deeper into smart contract development on Substrate, check out the [Substrate Smart Contract Development Tutorial](Writing-Your-First-Contract).
+The flipper contract is nothing more than a single contract storage value (bool) which gets flipped from true to false through the `flip()` function. We also provided a getter function, `get()` so that you can return the value currently stored. The source code _should_ be readable as is, but if you want to dive deeper into smart contract development on Substrate, check out the [Substrate Smart Contract Development Tutorial](Writing-Your-First-Contract).
+
+We can quickly test that this code is functioning as expected using the off-chain test environment that the PDSL provides.
+
+In your project folder run:
+
+```bash
+cargo test --features test-env
+```
+
+To which you should see a successful test completion:
+
+```
+Shawns-MBP:flipper shawntabrizi$ cargo test --features test-env
+   Compiling flipper v0.1.0 (/Users/shawntabrizi/Documents/GitHub/pdsl/examples/lang/flipper)
+    Finished dev [unoptimized + debuginfo] target(s) in 0.66s
+     Running target/debug/deps/flipper-994d43baa19498f9
+
+running 1 test
+test tests::it_works ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
+```
+
+Now that we are feeling confident things are working, we can actually compile this contract to Wasm.
+
 
 ### Compiling To Wasm
 
-The other relevant file automatically generated for you is the `flipper/build.sh` script:
+The PDSL CLI also generates a build script called `flipper/build.sh`:
 
 ```bash
 #!/bin/bash
@@ -195,6 +222,8 @@ This file will be used to compile the Flipper source code to WASM. You can see t
 
 To compile the smart contract, we need to make the build script executable with `chmod` and then we can run it:
 
+TODO: We should make this automatic.
+
 ```bash
 chmod +x build.sh
 ./build.sh
@@ -217,7 +246,7 @@ The final, optimized `flipper-pruned.wasm` file is what we will actually deploy 
 You will also notice a JSON file which is generated during the build script:
 
 ```
-flipper.json
+Flipper.json
 ```
 
 This is your contract's application binary interface (ABI). Let's take a look inside:
