@@ -80,6 +80,8 @@ https://polkadot.js.org/apps/
 
 If you go into the **Explorer** tab of the UI, you should also see blocks being produced!
 
+![An image of the Substrate UI](./images/start-substrate-ui.png)
+
 ## Creating the Flipper "Hello World" Contract
 
 This guide will not teach you about developing smart contracts on Substrate. For that, you can look at our [Substrate Smart Contract Development Tutorial](Writing-Your-First-Contract).
@@ -164,7 +166,7 @@ cargo test --features test-env
 
 To which you should see a successful test completion:
 
-```
+```bash
 Shawns-MBP:flipper shawntabrizi$ cargo test --features test-env
    Compiling flipper v0.1.0 (/Users/shawntabrizi/Documents/GitHub/pdsl/examples/lang/flipper)
     Finished dev [unoptimized + debuginfo] target(s) in 0.66s
@@ -307,6 +309,8 @@ Open the specially designed **Contracts** section of the UI.
 
 In the **Code** section, select a _deployment account_ with some account balance like Alice. In _compiled contract WASM_, select the `flipper-pruned.wasm` file we generated. For the _contract ABI_, select the JSON file. Finally, set the _maximum gas allowed_ to `500,000` units.
 
+![Contracts code page for deploying Flipper](./images/flipper-code-page.png)
+
 After you press **Deploy** and a new block is formed, an extrinsic event is emitted with `contract.codeStored`. This means that you have successfully stored your WASM contract on your Substrate blockchain!
 
 ### Creating an Instance of Your Contract
@@ -315,18 +319,17 @@ Like Ethereum, smart contracts exist as an extension of the account system on th
 
 You will notice on the **Contracts** tab there is a new section called **Instance** where we will now create an instance of this smart contract.
 
-TODO: Add image.
+![An image of the Contracts Instance Page](./images/flipper-instance-page.png)
 
 The _code for this contract_ is automatically set to the flipper contract you published, but you can imagine if you created multiple contracts, that you would be able to choose from a drop down of options.
 
-To instaniate our contract we just need to give this contract account an _endowment_ of 1000 and again set the _maximum gas allowed_ to `500,000` units.
+To instantiate our contract we just need to give this contract account an _endowment_ of 1000 and again set the _maximum gas allowed_ to `500,000` units.
 
 > **Note:** As mentioned earlier, contract creation involves creation of a new Account. As such, you must be sure to give the contract account at least the existential deposit defined by your blockchain. This is why we set the `endowment` to `1000`.
 
-When you press **Instantiate**, you should see a flurry of events appear including the creation of a new AccountId and the instantiation of the contract:
+When you press **Instantiate**, you should see a flurry of events appear including the creation of a new account (`balances.NewAccount`) and the instantiation of the contract (`contract.Instantiated`):
 
-TODO: Add image.
-
+![An image of events from instantiation of Flipper](./images/flipper-instance-events.png)
 
 ## Calling Your Contract
 
