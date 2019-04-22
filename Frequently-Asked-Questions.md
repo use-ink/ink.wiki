@@ -1,6 +1,3 @@
-Frequently Asked Questions
-===
-
 This page will answer a number of common questions you may have when starting to build smart contracts for Substrate using ink!
 
 ## The ink! Test Environment
