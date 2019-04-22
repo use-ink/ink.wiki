@@ -55,8 +55,8 @@ You can install the utility using Cargo with:
 cargo install --force --git https://github.com/paritytech/ink cargo-contract
 ```
 
-You can then use `cargo-contract --help` to start exploring the commands made available to you.  
-> **Note**: `cargo-contract` is under heavy development and many of its commands are not implemented, yet!
+You can then use `cargo contract --help` to start exploring the commands made available to you.  
+> **Note**: The ink! CLI is under heavy development and many of its commands are not implemented, yet!
 
 ## Starting Your Node
 
@@ -91,7 +91,7 @@ Instead, we will use ink! CLI to automatically generate a Flipper contract, whic
 Make sure you are in your working directory, and then run:
 
 ```bash
-cargo-contract contract new flipper
+cargo contract new flipper
 ```
 
 This will create a new folder named `flipper` which we will explore.
