@@ -179,7 +179,7 @@ contract! {
     }
 
     impl Deploy for MyContract {
-        /// Allows the user to initialize `my_number` with an input value
+        /// Allows the user to initialize `owner` with the contract caller
         fn deploy(&mut self) {
             self.owner.set(env.caller());
         }
