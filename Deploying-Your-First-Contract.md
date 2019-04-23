@@ -94,7 +94,27 @@ Make sure you are in your working directory, and then run:
 cargo contract new flipper
 ```
 
-This will create a new folder named `flipper` which we will explore.
+This will create a new folder named `flipper` which we will explore:
+
+```
+flipper
+|
++-- .cargo
+|   |
+|   +-- config      <-- Compiler Configuration (Safe Math Flag)
+|
++-- src
+|   |
+|   +-- lib.rs      <-- Flipper Source Code
+|
++-- build.sh        <-- Wasm Build Script
+|
++-- rust-toolchain
+|
++-- Cargo.toml
+|
++-- .gitignore
+```
 
 ### Flipper Source Code
 
