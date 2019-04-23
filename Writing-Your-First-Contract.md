@@ -62,18 +62,18 @@ contract! {
 }
 ```
 
-Contract storage gives you access to store Rust primitives `bool`, `u{8,16,32,64,128}` and `i{8,16,32,64,128}`.
+Contract storage gives you access to store Rust primitives `bool`, `u{8,16,32,64,128}` and `i{8,16,32,64,128}` as well as arrays (e.g. `[i32; 4]`) and tuples (e.g. `(bool, i32)`).
 
-The contract storage also supports two common Substrate primitives: `Address` and `Balance`.
+The contract storage also supports common Substrate primitives such as `AccountId` and `Balance`.
 
 ```rust
-// Note that you will need to import `Address` and/or `Balance` to use them
-use ink_core::env::{Address, Balance};
+// Note that you will need to import `AccountId` and/or `Balance` to use them
+use ink_core::env::{AccountId, Balance};
 
 contract! {
     struct MyContract {
-        // Store some Address
-        my_address: storage::Value<Address>,
+        // Store some AccountId
+        my_address: storage::Value<AccountId>,
         // Store some Balance
         my_balance: storage::Value<Balance>,
     }
@@ -81,10 +81,10 @@ contract! {
 }
 ```
 
-You can also store some more complex values like `String` or a mapping :
+You can also store some more complex values like `String` or a mapping:
 
 ```rust
-use ink_core::env::{Address, Balance};
+use ink_core::env::{AccountId, Balance};
 // Note that you will need to import the `String` type to use it
 use ink_core::memory::string::String;
 
@@ -92,18 +92,18 @@ contract! {
     struct MyContract {
         // Store a string
         my_string: storage::Value<String>,
-        // Store a key/value map; Address -> Balance
-        my_map: storage::HashMap<Address, Balance>,
+        // Store a key/value map; AccountId -> Balance
+        my_map: storage::HashMap<AccountId, Balance>,
     }
     ...
 }
 ```
 
-Some other common storage structures like vectors and tuple are **not** available yet, but [will be added in the future](https://github.com/paritytech/ink/issues/39).
+~~Some other common storage structures like vectors and tuple are **not** available yet, but [will be added in the future](https://github.com/paritytech/ink/issues/39).~~ (WRONG: This is about message parameter types.)
 
 ## Contract Deployment
 
-Every ink! smart contract must implement the `Deploy` trait which consists of a single function, `deploy()`, which is run once when a contract is created.
+Every ink! smart contract must implement the `Deploy` trait which consists of a single function, `deploy`, which is run once when a contract is created.
 
 ```rust
 contract! {
@@ -119,13 +119,29 @@ contract! {
 }
 ```
 
-> **Note:** If you are familiar with Solidity, this is similar to the `constructor()` function, however in ink!, `deploy()` is not optional.
+> **Note:** If you are familiar with Solidity, this is similar to the `constructor` function, however in ink!, `deploy` is not optional.
+
+> **Note:** `deploy` can take an arbitrary number of parameters. If you wish to deploy a contract using multiple paramters you can do that like this:
+
+```rust
+contract! {
+    struct MyContract {
+        ...
+    }
+
+    impl Deploy for MyContract {
+        fn deploy(&mut self, a: bool, b: i32) {
+            // Deployment logic that runs once upon contract creation using `a` and `b`
+        }
+    }
+}
+```
 
 ### MUST Initialize Value State
 
-In order to correctly access and interact with `Value` in your storage, your `deploy()` function must initialize the state of each `Value` storage item you declare.
+In order to correctly access and interact with `Value` in your storage, your `deploy` function must initialize the state of each `storage::Value` item you declared.
 
-**IMPORTANT: If you do not initialize your values before using them, your contract will panic!**
+**IMPORTANT: If you do not initialize your `storage::Value` items before using them, your contract will panic!**
 
 ```rust
 contract! {
@@ -133,7 +149,7 @@ contract! {
         // Store a bool
         my_bool: storage::Value<bool>,
         // Store a key/value map
-        my_map: storage::HashMap<Address, Balance>,
+        my_map: storage::HashMap<AccountId, Balance>,
     }
 
     impl Deploy for MyContract {
@@ -175,7 +191,7 @@ When developing a smart contract, you always have access to the contract caller 
 contract! {
     struct MyContract {
         // Store a number
-        owner: storage::Value<Address>,
+        owner: storage::Value<AccountId>,
     }
 
     impl Deploy for MyContract {
@@ -332,7 +348,7 @@ Our initial imports will give a small hint as to what will come in the next sect
 use ink_core::storage;
 use ink_lang::contract;
 
-use ink_core::env::{Address, Balance};
+use ink_core::env::{AccountId, Balance};
 ```
 
 Not much to say here, so let's move on!
@@ -355,8 +371,8 @@ contract! {
     struct Erc20 {
         /// All tokens tracked by the contract.
         total_supply: storage::Value<Balance>,
-        /// All tokens owned by an address.
-        balances: storage::HashMap<Address, Balance>,
+        /// All tokens owned by an acoount ID.
+        balances: storage::HashMap<AccountId, Balance>,
     }
 
     impl Deploy for Erc20 {
@@ -385,8 +401,8 @@ impl Erc20 {
         *self.total_supply
     }
 
-    /// Returns the balance of the given address.
-    pub(external) fn balance_of(&self, owner: Address) -> Balance {
+    /// Returns the balance of the given account ID.
+    pub(external) fn balance_of(&self, owner: AccountId) -> Balance {
         *self.balances.get(&owner).unwrap_or(&0)
     }
 }
@@ -399,8 +415,8 @@ Now we can add the main transfer function to our contract:
 ```rust
 impl Erc20 {
     ...
-    /// Transfers token from the sender to the `to` address.
-    pub(external) fn transfer(&mut self, to: Address, value: Balance) -> bool {
+    /// Transfers token from the sender to the `to` account ID.
+    pub(external) fn transfer(&mut self, to: AccountId, value: Balance) -> bool {
         self.balances[&from] -= value;
         self.balances[&to] += value;
         true
