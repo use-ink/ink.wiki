@@ -1,10 +1,18 @@
 This page will answer a number of common questions you may have when starting to build smart contracts for Substrate using ink!
 
-## The ink! Test Environment
+## Difference between memory and storage
 
-Ink provides a test environment ([test_env](https://github.com/paritytech/ink/blob/master/core/src/env/test_env.rs)) which is used to simulate contract execution off-chain.
+In ink! we refer `memory` to being the computer memory that is commonly known to programmers while with `storage` we refer to the contract instance's memory. The `storage` is backed up by the runtime in a data base. Accesses to it are considered to be slow.
 
-TODO: Elaborate.
+### Example
+
+While a `storage::Vec<T>` stores every of its elements in a different cell in the contract storage, a `storage::Value<memory::Vec<T>>` would store all elements (and a length info) in a single cell. Smart contract writers can use this to optimize for certain use cases. Using a `storage::Value<memory::Vec<T>>` could probably be more efficient for a small amount of elements in the `memory::Vec<T>`. We advise to use the more general `storage::Vec` for storing information on the contract instance.
+
+## Test Environment
+
+Ink provides a test environment ([test_env](https://github.com/paritytech/ink/blob/master/core/src/env/test_env.rs)) which is used to emulate contract execution off-chain. This can be enabled by the crate feature `test-env` and is mainly useful for running tests off-chain.
+
+See [running off-chain tests](#running-off-chain-tests) for more information.
 
 ## Running Off-Chain Tests
 
