@@ -152,7 +152,7 @@ mod tests {
 }
 ```
 
-The flipper contract is nothing more than a single contract storage value (bool) which gets flipped from true to false through the `flip()` function. We also provided a getter function, `get()` so that you can return the value currently stored. The source code _should_ be readable as is, but if you want to dive deeper into smart contract development on Substrate, check out the [Substrate Smart Contract Development Tutorial](Writing-Your-First-Contract).
+The flipper contract is nothing more than a single contract storage value (bool) which gets flipped from true to false through the `flip()` function. We also provided a getter function, `get()` so that you can return the value currently stored. The source code _should_ be readable as is, but if you want to dive deeper into smart contract development on Substrate, check out [Writing Your First Contract](Writing-Your-First-Contract).
 
 We can quickly test that this code is functioning as expected using the off-chain test environment that ink! provides.
 
@@ -369,7 +369,7 @@ Woohoo! You deployed your first smart contract!
 
 Now that you have gotten a taste for deploying smart contracts on Substrate, it's time to start writing your own!
 
-You can learn to write your first smart contract in our [Substrate Smart Contract Development Tutorial](Writing-Your-First-Contract).
+You can learn to [write your first smart contract](Writing-Your-First-Contract).
 
 Join the PSDL development community on [Riot](https://riot.im/) you are welcome to ask questions, get help, and talk with others about this exciting new platform.
 
