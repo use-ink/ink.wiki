@@ -380,6 +380,6 @@ Now that you have gotten a taste for writing smart contracts with ink!, it's tim
 
 Learn how to [deploy your first smart contract](Deploying-Your-First-Contract).
 
-Join the PSDL development community on [Riot](https://riot.im/) you are welcome to ask questions, get help, and talk with others about this exciting new platform.
+Join the ink! development community on [Riot](https://riot.im/) you are welcome to ask questions, get help, and talk with others about this exciting new platform.
 
 [>> Parity ink! Chat <<](https://matrix.to/#/!tYUCYdSvSYPMjWNDDD:matrix.parity.io?via=matrix.parity.io)

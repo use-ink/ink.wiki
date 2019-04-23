@@ -45,7 +45,7 @@ cargo install pwasm-utils-cli --bin wasm-prune
 
 We will be using `wasm2wat` (wabt), `wat2wasm` (wabt), `wasm-opt` (binaryen), and `wasm-prune` (wasm-utils) later in the guide.
 
-### PSDL CLI
+### ink! CLI
 
 The final tool we will be installing is the ink! command line utility which will make setting up Substrate smart contract projects easier.
 
@@ -371,6 +371,6 @@ Now that you have gotten a taste for deploying smart contracts on Substrate, it'
 
 You can learn to [write your first smart contract](Writing-Your-First-Contract).
 
-Join the PSDL development community on [Riot](https://riot.im/) you are welcome to ask questions, get help, and talk with others about this exciting new platform.
+Join the ink! development community on [Riot](https://riot.im/) you are welcome to ask questions, get help, and talk with others about this exciting new platform.
 
 [>> Parity ink! Chat <<](https://matrix.to/#/!tYUCYdSvSYPMjWNDDD:matrix.parity.io?via=matrix.parity.io)
