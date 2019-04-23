@@ -160,7 +160,7 @@ contract! {
     impl Deploy for MyContract {
         /// Allows the user to initialize `my_number` with an input value
         fn deploy(&mut self, init_value: u32) {
-            self.my_bool.set(u32);
+            self.my_bool.set(init_value);
         }
     }
     ...
