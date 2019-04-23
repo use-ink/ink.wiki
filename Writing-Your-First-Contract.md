@@ -306,11 +306,7 @@ Then all we have left to write is a simple function that flips the value of this
 impl Flipper {
     /// Flips the current state of our smart contract.
     pub(external) fn flip(&mut self) {
-        if *self.value {
-            self.value.set(false)
-        } else {
-            self.value.set(true)
-        }
+        *self.value = !*self.value;
     }
 
     /// Returns the current state.
@@ -320,10 +316,70 @@ impl Flipper {
 }
 ```
 
-We will leave it to the reader to put these code snippets together.
+If we put everything together, this will be our final Flipper contract code, including a test to verify everything is working:
 
-## Deploying Your Contract
+```rust
+#![no_std]
 
-Up until now, we have just been working with code snippets, but not actually compiling anything.
+use ink_core::{
+    env::println,
+    memory::format,
+    storage,
+};
+use ink_lang::contract;
 
-There is a more comprehensive guide on [Deploying Your First Contract](Deploying-Your-First-Contract) which you can look at now!
+contract! {
+    /// This simple dummy contract has a `bool` value that can
+    /// alter between `true` and `false` using the `flip` message.
+    /// Users can retrieve its current state using the `get` message.
+    struct Flipper {
+        /// The current state of our flag.
+        value: storage::Value<bool>,
+    }
+
+    impl Deploy for Flipper {
+        /// Initializes our state to `false` upon deploying our smart contract.
+        fn deploy(&mut self) {
+            self.value.set(false)
+        }
+    }
+
+    impl Flipper {
+        /// Flips the current state of our smart contract.
+        pub(external) fn flip(&mut self) {
+            *self.value = !*self.value;
+        }
+
+        /// Returns the current state.
+        pub(external) fn get(&self) -> bool {
+            println(&format!("Flipper Value: {:?}", *self.value));
+            *self.value
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::Flipper;
+
+    #[test]
+    fn it_works() {
+        let mut flipper = Flipper::deploy_mock();
+        assert_eq!(flipper.get(), false);
+        flipper.flip();
+        assert_eq!(flipper.get(), true);
+    }
+}
+```
+
+
+
+## Next Steps
+
+Now that you have gotten a taste for writing smart contracts with ink!, it's time to deploy and test them!
+
+Learn how to [deploy your first smart contract](Deploying-Your-First-Contract).
+
+Join the PSDL development community on [Riot](https://riot.im/) you are welcome to ask questions, get help, and talk with others about this exciting new platform.
+
+[>> Parity ink! Chat <<](https://matrix.to/#/!tYUCYdSvSYPMjWNDDD:matrix.parity.io?via=matrix.parity.io)
