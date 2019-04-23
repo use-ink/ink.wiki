@@ -18,7 +18,7 @@ pDSL offers three different layers of abstractions to write smart contracts in.
     - Data structures modeling smart contracts virtually.
     - Provide clean way to specify smart contract dispatch for messages and deployment.
 - Lang
-    - **Users::** Beginner friendly abstraction to write Wasm smart contract.
+    - **Users:** Beginner friendly abstraction to write Wasm smart contract.
     - Provides clean, concise and robust way to specify Wasm smart contracts.
     - Helps in communicating Wasm interfaces and remote calls.
 
