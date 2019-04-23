@@ -31,6 +31,6 @@ ink! offers three different layers of abstractions to write smart contracts in.
 
 [Substrate]: https://github.com/paritytech/substrate
 [SRML contracts]: https://github.com/paritytech/substrate/tree/master/srml/contract
-[Core Docs]: https://robbepop.github.io/pdsl/pdsl_core/index.html
-[Model Docs]: https://robbepop.github.io/pdsl/pdsl_model/index.html
-[Erc20 Lang Example]: https://github.com/Robbepop/pdsl/blob/master/examples/lang/erc20/src/lib.rs
+[Core Docs]: https://paritytech.github.io/ink/ink_core/index.html
+[Model Docs]: https://paritytech.github.io/ink/ink_model/index.html
+[Erc20 Lang Example]: https://github.com/paritytech/ink/blob/master/examples/lang/erc20/src/lib.rs
