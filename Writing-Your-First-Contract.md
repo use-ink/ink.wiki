@@ -10,7 +10,7 @@ ink! exists at 3 different layers:
 * Model: Medium-level abstractions to write smart contracts heavily inspired by [Fleetwood](https://github.com/paritytech/fleetwood).
 * Language (Lang): The actual eDSL based on ink! Core and ink! Model to provide a user friendly interface to writing smart contract code.
 
-The Language layer of ink! relies on a single, heavy macro called `contract!`. At compile time, this macro expands to generate code at the Model and Core level. For the purposes of this guide, we will be focusing on the Language layer of the ink! where we expect most contract development to take place.
+The Language layer of ink! relies on a single, heavy macro called `contract!`. At compile time, this macro expands to generate code at the Model and Core level. For the purposes of this guide, we will be focusing on the Language layer of ink! where we expect most contract development to take place.
 
 ## Skeleton of a Smart Contract
 
@@ -62,9 +62,7 @@ contract! {
 }
 ```
 
-Contract storage gives you access to store Rust primitives `bool`, `u{8,16,32,64,128}` and `i{8,16,32,64,128}` as well as arrays (e.g. `[i32; 4]`) and tuples (e.g. `(bool, i32)`).
-
-The contract storage also supports common Substrate primitives such as `AccountId` and `Balance`.
+Contract storage like `storage::Value<T>` is allowed to be generic over types that are encodable and decodable which includes the most common types such as `bool`, `u{8,16,32,64,128}` and `i{8,16,32,64,128}`, `AccountId`, `Balance` as well as tuples and arrays.
 
 ```rust
 // Note that you will need to import `AccountId` and/or `Balance` to use them
@@ -98,8 +96,6 @@ contract! {
     ...
 }
 ```
-
-~~Some other common storage structures like vectors and tuple are **not** available yet, but [will be added in the future](https://github.com/paritytech/ink/issues/39).~~ (WRONG: This is about message parameter types.)
 
 ## Contract Deployment
 
@@ -136,6 +132,8 @@ contract! {
     }
 }
 ```
+
+> **Note:** Parameter types of `deploy` and other contract messages are very restricted. We currently only allow users to pass primitives such as `bool`, `u{8,16,32,64,128}`, `i{8,16,32,64,128}` as well as SRML primitives such as `AccountId` and `Balance`.
 
 ### MUST Initialize Value State
 
