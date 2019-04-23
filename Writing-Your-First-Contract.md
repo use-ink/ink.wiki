@@ -1,28 +1,28 @@
-This guide will cover the basics of smart contract development on Substrate using the Parity Domain Specific Language (PDSL).
+This guide will cover the basics of smart contract development on Substrate using the Parity Domain Specific Language (ink!).
 
-## PDSL
+## ink!
 
-The PDSL is an [eDSL](https://wiki.haskell.org/Embedded_domain_specific_language) to write WebAssembly based smart contracts in the Rust programming language.
+ink! is an [eDSL](https://wiki.haskell.org/Embedded_domain_specific_language) to write WebAssembly based smart contracts in the Rust programming language.
 
-The PDSL exists at 3 different layers:
+ink! exists at 3 different layers:
 
 * Core: The core utilities used to write smart contracts.
 * Model: Medium-level abstractions to write smart contracts heavily inspired by [Fleetwood](https://github.com/paritytech/fleetwood).
-* Language (Lang): The actual eDSL based on the PDSL Core and PDSL Model to provide a user friendly interface to writing smart contract code.
+* Language (Lang): The actual eDSL based on ink! Core and ink! Model to provide a user friendly interface to writing smart contract code.
 
-The Language layer of the PDSL relies on a single, heavy macro called `contract!`. At compile time, this macro expands to generate code at the Model and Core level. For the purposes of this guide, we will be focusing on the Language layer of the PDSL where we expect most contract development to take place.
+The Language layer of ink! relies on a single, heavy macro called `contract!`. At compile time, this macro expands to generate code at the Model and Core level. For the purposes of this guide, we will be focusing on the Language layer of the ink! where we expect most contract development to take place.
 
 ## Skeleton of a Smart Contract
 
-Let's take a look at a high level what is available to you when developing a smart contract using the PDSL:
+Let's take a look at a high level what is available to you when developing a smart contract using the ink!:
 
 ```rust
 #![no_std]
 
 // Import to interact with contract storage
-use pdsl_core::storage;
+use ink_core::storage;
 // Import the `contract!` macro
-use pdsl_lang::contract;
+use ink_lang::contract;
 
 // The code for your contract will live entirely in the `contract!` macro
 contract! {
@@ -46,7 +46,7 @@ Let's walk through each part of the contract structure.
 
 ## Contract Storage
 
-The entire PDSL smart contract is built off of a `struct` which defines your contract storage.
+The entire ink! smart contract is built off of a `struct` which defines your contract storage.
 
 Here is how you would store some simple values in storage:
 
@@ -68,7 +68,7 @@ The contract storage also supports two common Substrate primitives: `Address` an
 
 ```rust
 // Note that you will need to import `Address` and/or `Balance` to use them
-use pdsl_core::env::{Address, Balance};
+use ink_core::env::{Address, Balance};
 
 contract! {
     struct MyContract {
@@ -84,9 +84,9 @@ contract! {
 You can also store some more complex values like `String` or a mapping :
 
 ```rust
-use pdsl_core::env::{Address, Balance};
+use ink_core::env::{Address, Balance};
 // Note that you will need to import the `String` type to use it
-use pdsl_core::memory::string::String;
+use ink_core::memory::string::String;
 
 contract! {
     struct MyContract {
@@ -99,11 +99,11 @@ contract! {
 }
 ```
 
-Some other common storage structures like vectors and tuple are **not** available yet, but [will be added in the future](https://github.com/Robbepop/pdsl/issues/39).
+Some other common storage structures like vectors and tuple are **not** available yet, but [will be added in the future](https://github.com/paritytech/ink/issues/39).
 
 ## Contract Deployment
 
-Every PDSL smart contract must implement the `Deploy` trait which consists of a single function, `deploy()`, which is run once when a contract is created.
+Every ink! smart contract must implement the `Deploy` trait which consists of a single function, `deploy()`, which is run once when a contract is created.
 
 ```rust
 contract! {
@@ -119,7 +119,7 @@ contract! {
 }
 ```
 
-> **Note:** If you are familiar with Solidity, this is similar to the `constructor()` function, however in the PDSL, `deploy()` is not optional.
+> **Note:** If you are familiar with Solidity, this is similar to the `constructor()` function, however in ink!, `deploy()` is not optional.
 
 ### MUST Initialize Value State
 
@@ -250,8 +250,8 @@ Let's build it starting from our skeleton:
 ```rust
 #![no_std]
 
-use pdsl_core::storage;
-use pdsl_lang::contract;
+use ink_core::storage;
+use ink_lang::contract;
 
 contract! {
     struct Flipper {
@@ -318,7 +318,7 @@ TODO: Should we repeat this content here? Make it part of the prerequisite?
 
 ## The ERC-20 Token Contract
 
-Okay, now it's time to graduate. To end this guide, we will go through the steps required to build an ERC-20 token on Substrate using the PDSL. We will start by building a basic, transferrable token, and leave it to the reader to implement allowances and on-behalf-of transfers.
+Okay, now it's time to graduate. To end this guide, we will go through the steps required to build an ERC-20 token on Substrate using ink!. We will start by building a basic, transferrable token, and leave it to the reader to implement allowances and on-behalf-of transfers.
 
 For reference, we have designed this smart contract after the OpenZeppelin implementation of the ERC-20 standard.
 
@@ -329,10 +329,10 @@ Our initial imports will give a small hint as to what will come in the next sect
 ```rust
 #![no_std]
 
-use pdsl_core::storage;
-use pdsl_lang::contract;
+use ink_core::storage;
+use ink_lang::contract;
 
-use pdsl_core::env::{Address, Balance};
+use ink_core::env::{Address, Balance};
 ```
 
 Not much to say here, so let's move on!
