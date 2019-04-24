@@ -1,5 +1,9 @@
 This page will answer a number of common questions you may have when starting to build smart contracts for Substrate using ink!
 
+## How to use `env` in non-message functions
+
+Currently, ink! hides some special details about calling messages that allows users to easily work with the environment like `env.caller()`. However, this support is currently missing for non-message functions. To still allow using `env` in those the user has to give them another argument `env: &pdsl_model::EnvHandler` for `&self` methods or `env: &mut pdsl_model::EnvHandler` for `&mut self` methods. This allows using `env` like in messages.
+
 ## Difference between memory and storage
 
 In ink! we refer `memory` to being the computer memory that is commonly known to programmers while with `storage` we refer to the contract instance's memory. The `storage` is backed up by the runtime in a data base. Accesses to it are considered to be slow.
