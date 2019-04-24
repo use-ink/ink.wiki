@@ -117,7 +117,7 @@ contract! {
 
 > **Note:** If you are familiar with Solidity, this is similar to the `constructor` function, however in ink!, `deploy` is not optional.
 
-> **Note:** `deploy` can take an arbitrary number of parameters. If you wish to deploy a contract using multiple paramters you can do that like this:
+> **Note:** `deploy` can take an arbitrary number of parameters. If you wish to deploy a contract using multiple parameters you can do that like this:
 
 ```rust
 contract! {
