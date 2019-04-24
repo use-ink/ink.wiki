@@ -234,7 +234,7 @@ impl MyContract {
 }
 ```
 
-Note that all public functions are prefixed with not only `pub` but `pub(external)`. Marking a function as `pub` will do normal Rust things, but will not be good enough to make the function callable using Substrate smart contract platform.
+Note that all public functions must be prefixed with `pub(external)`, not just `pub`.
 
 ### Mutable and Immutable Functions
 
