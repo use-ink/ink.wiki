@@ -2,7 +2,14 @@ This page will answer a number of common questions you may have when starting to
 
 ## How to use `env` in non-message functions
 
-Currently, ink! hides some special details about calling messages that allows users to easily work with the environment like `env.caller()`. However, this support is currently missing for non-message functions. To still allow using `env` in those the user has to give them another argument `env: &pdsl_model::EnvHandler` for `&self` methods or `env: &mut pdsl_model::EnvHandler` for `&mut self` methods. This allows using `env` like in messages.
+Currently, ink! hides some special details about calling messages that allows users to easily work with the environment like `env.caller()`. However, this support only works for message functions; those which are `pub(external)`.
+
+To use the `env` module in `non-message` functions, the user has to add an additional argument to their function declaration.
+
+* For `&self` methods, you must include `env: &ink_model::EnvHandler`.
+* For `&mut self` methods, you must include `env: &mut ink_model::EnvHandler`.
+
+Additionally, you need to pass this `env` variable from your message function to your non-message function. Look at [examples/lang/events](https://github.com/paritytech/ink/blob/master/examples/lang/events/src/lib.rs) to see how this is done.
 
 ## Difference between memory and storage
 
