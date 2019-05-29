@@ -121,12 +121,14 @@ flipper
 The ink CLI automatically generates the source code for the Flipper contract. You can find it at `flipper/src/lib.rs`.
 
 ```rust
-#![no_std]
+#![cfg_attr(not(any(test, feature = "std")), no_std)]
 
-use ink_core::storage;
+use ink_core::{
+    env::println,
+    memory::format,
+    storage,
+};
 use ink_lang::contract;
-use ink_core::env::println;
-use ink_core::memory::format;
 
 contract! {
     /// This simple dummy contract has a `bool` value that can
@@ -152,22 +154,22 @@ contract! {
 
         /// Returns the current state.
         pub(external) fn get(&self) -> bool {
-            println(&format!("Flipper Value: {:?}", *self.value));
+            println(&format!("Storage Value: {:?}", *self.value));
             *self.value
         }
     }
 }
 
-#[cfg(test)]
+#[cfg(all(test, feature = "test-env"))]
 mod tests {
-    use super::Flipper;
+    use super::*;
 
     #[test]
     fn it_works() {
-        let mut flipper = Flipper::deploy_mock();
-        assert_eq!(flipper.get(), false);
-        flipper.flip();
-        assert_eq!(flipper.get(), true);
+        let mut contract = Flipper::deploy_mock();
+        assert_eq!(contract.get(), false);
+        contract.flip();
+        assert_eq!(contract.get(), true);
     }
 }
 ```
