@@ -238,10 +238,9 @@ This file will be used to compile the Flipper source code to WASM. You can see t
 >
 > Maximum can be absent in this case it is implicitly set to 4GB.
 
-To compile the smart contract, we need to make the build script executable with `chmod` and then we can run it:
+To compile the smart contract, we need to run the included build script:
 
 ```bash
-chmod +x build.sh
 ./build.sh
 ```
 
