@@ -21,7 +21,6 @@ If you are using another operating system, like Windows, follow the installation
 
 Smart contracts in Substrate are compiled to WebAssembly (Wasm). To manipulate these files for use on Substrate, you will need to install some Wasm utilities:
 
-* [Binaryen](https://github.com/WebAssembly/binaryen)
 * [Wabt](https://github.com/WebAssembly/wabt)
 * [Parity wasm-utils](https://github.com/paritytech/wasm-utils)
 
@@ -30,7 +29,6 @@ Depending on your operating system, the installation instruction may be differen
 **Linux**:
 
 ```
-apt install binaryen
 apt install wabt
 cargo install pwasm-utils-cli --bin wasm-prune
 ```
@@ -38,12 +36,11 @@ cargo install pwasm-utils-cli --bin wasm-prune
 **Mac OS**:
 
 ```bash
-brew install binaryen
 brew install wabt
 cargo install pwasm-utils-cli --bin wasm-prune
 ```
 
-We will be using `wasm2wat` (wabt), `wat2wasm` (wabt), `wasm-opt` (binaryen), and `wasm-prune` (wasm-utils) later in the guide.
+We will be using `wasm2wat` (wabt), `wat2wasm` (wabt), and `wasm-prune` (wasm-utils) later in the guide.
 
 ### ink! CLI
 
@@ -215,8 +212,7 @@ cargo +nightly build --release --features generate-api-description --target=wasm
 wasm2wat -o target/$PROJNAME.wat target/wasm32-unknown-unknown/release/$PROJNAME.wasm &&
 cat target/$PROJNAME.wat | sed "s/(import \"env\" \"memory\" (memory (;0;) 2))/(import \"env\" \"memory\" (memory (;0;) 2 16))/" > target/$PROJNAME-fixed.wat &&
 wat2wasm -o target/$PROJNAME.wasm target/$PROJNAME-fixed.wat &&
-wasm-opt -Oz target/$PROJNAME.wasm -o target/$PROJNAME-opt.wasm
-wasm-prune --exports call,deploy target/$PROJNAME-opt.wasm target/$PROJNAME-pruned.wasm
+wasm-prune --exports call,deploy target/$PROJNAME.wasm target/$PROJNAME-pruned.wasm
 ```
 
 This file will be used to compile the Flipper source code to WASM. You can see that it depends on the Wasm utilities we installed earlier.
@@ -255,7 +251,6 @@ If all goes well, you should see a `target` folder being created with 5 relevant
 flipper.wat
 flipper-fixed.wat
 flipper.wasm
-flipper-opt.wasm
 flipper-pruned.wasm
 ```
 
