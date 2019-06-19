@@ -69,15 +69,15 @@ substrate --dev
 
 You should start to see blocks being produced by your node in your terminal.
 
-You can interact with your node using the Polkadot UI:
+You can interact with your node using the Polkadot Apps:
 
 https://polkadot.js.org/apps/
 
-> **Note:** You will need to use Google Chrome to have this site interact with your local node. The Polkadot UI is hosted on a secure server, and your local node is not, which may cause compatibility issues on Firefox or Linux based Chromium. The other option is to [clone and run the Polkadot UI locally](https://github.com/polkadot-js/apps).
+> **Note:** You will need to use Google Chrome to have this site interact with your local node. The Polkadot Apps are hosted on a secure server, and your local node is not, which may cause compatibility issues on Firefox or Linux based Chromium. The other option is to [clone and run the Polkadot Apps locally](https://github.com/polkadot-js/apps).
 
-If you go into the **Explorer** tab of the UI, you should also see blocks being produced!
+If you go into the **Explorer** tab of the Apps, you should also see blocks being produced!
 
-![An image of the Substrate UI](./images/start-substrate-ui.png)
+![An image of the Substrate Apps](./images/start-substrate-ui.png)
 
 ## Creating the Flipper "Hello World" Contract
 
@@ -296,7 +296,7 @@ If there are any deployment variables needed when instantiating a new contract, 
 
 There is also a `selector` which is a hash of the function name and is used to route your contract calls to the correct function.
 
-The Polkadot UI uses this file to generate a friendly interface for deploying and interacting with your contract. :)
+The Polkadot App uses this file to generate a friendly interface for deploying and interacting with your contract. :)
 
 ## Deploying Your Contract
 
@@ -315,9 +315,9 @@ With this pattern, contract code like the ERC20 standard can be put on the block
 
 ### Putting Your Code on the Blockchain
 
-With your Substrate development node running, you can go back to the [Polkadot UI](https://polkadot.js.org/apps/) where you will be able to interact with your blockchain.
+With your Substrate development node running, you can go back to the [Polkadot Apps](https://polkadot.js.org/apps/) where you will be able to interact with your blockchain.
 
-Open the specially designed **Contracts** section of the UI.
+Open the specially designed **Contracts** section of the Polkadot Apps.
 
 In the **Code** section, select a _deployment account_ with some account balance like Alice. In _compiled contract WASM_, select the `flipper-pruned.wasm` file we generated. For the _contract ABI_, select the JSON file. Finally, set the _maximum gas allowed_ to `500,000` units.
 
@@ -353,7 +353,7 @@ If you take a look back at our contract's `deploy()` function, we set the initia
 
 In the **Call** section, set the _message to send_ to `get(): bool`. Send a _value_ of `1` with the _maximum gas allowed_ set to `100,000`.
 
-> **NOTE:** You should not need to send any _value_ when making a contract call, but there is a temporary bug in the UI requiring it, so we just put `1`.
+> **NOTE:** You should not need to send any _value_ when making a contract call, but there is a temporary bug in the App requiring it, so we just put `1`.
 
 ![An image of the Contracts call page](./images/flipper-call-page.png)
 
@@ -371,7 +371,7 @@ While this is not a great long term solution, it works very well for debugging c
 
 So let's make the value turn `true` now!
 
-The alternative _message to send_ we can make with the UI is `flip()`. Again, we will send a _value_ of `1` and a _maximum gas allowed_ of `100,000`.
+The alternative _message to send_ we can make with the App is `flip()`. Again, we will send a _value_ of `1` and a _maximum gas allowed_ of `100,000`.
 
 If the extrinsic was successful, we should then be able to go back to the `get()` function and see our updated storage:
 
